@@ -1,1 +1,164 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180d20">
+<title>For Shruti ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#180d20;color:#fff;font-family:Georgia,serif;text-align:center}
+button{border:0;border-radius:30px;padding:14px 25px;background:#ff8eb4;color:#29101e;font-size:16px;font-weight:bold;cursor:pointer;margin:8px}
+section{padding:65px 20px;min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+h1{font-size:clamp(38px,9vw,65px);color:#ffb4ce;margin:15px}
+h2{font-size:32px;color:#ffb4ce}
+p{font-size:18px;line-height:1.8;max-width:600px}
+.card{background:#ffffff12;border:1px solid #ffffff25;border-radius:22px;padding:25px;margin:12px;max-width:600px;width:100%}
+input{padding:14px;border-radius:25px;border:0;text-align:center;font-size:20px;width:180px}
+.hidden{display:none!important}
+.heart{font-size:55px;animation:pulse 1.3s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.photo{font-size:65px;background:linear-gradient(135deg,#64324f,#b85b83);border-radius:18px;padding:35px;margin:8px}
+footer{padding:30px;color:#d9a9bf}
+</style>
+</head>
+<body>
+
+<section id="lock">
+<div class="heart">❤️</div>
+<h1>A Surprise for Shruti</h1>
+<p>Someone has prepared something special for you...</p>
+<div class="card">
+<p>Enter your secret PIN</p>
+<input id="pin" type="password" maxlength="4" placeholder="••••">
+<br><button onclick="unlock()">Unlock My Surprise 💌</button>
+<p id="error"></p>
+</div>
+</section>
+
+<main id="main" class="hidden">
+
+<section>
+<div class="heart">💗</div>
+<p>A little surprise made with love</p>
+<h1>Happy Birthday,<br>Shruti!</h1>
+<p>From Priganka, with all my love.</p>
+<button onclick="go('memories')">Let's Begin ✨</button>
+</section>
+
+<section id="memories">
+<h2>Our Little World 🌷</h2>
+<div class="card">
+<div class="photo">📸💕</div>
+<h3>Beautiful Memories</h3>
+<p>Every moment becomes special when it is shared with you. Every smile, every conversation and every little memory means something to me.</p>
+</div>
+<div class="card">
+<div class="photo">🌸✨</div>
+<h3>Your Beautiful Smile</h3>
+<p>Never stop smiling. Your happiness makes the world around you brighter.</p>
+</div>
+<button onclick="go('reasons')">Next Surprise →</button>
+</section>
+
+<section id="reasons">
+<h2>Things I Appreciate About You 💖</h2>
+<div class="card">
+<h3>01 — Your Smile</h3><p>It makes ordinary days feel beautiful.</p>
+</div>
+<div class="card">
+<h3>02 — Your Kindness</h3><p>The little things you do make a big difference.</p>
+</div>
+<div class="card">
+<h3>03 — Your Presence</h3><p>Just having you around makes moments special.</p>
+</div>
+<div class="card">
+<h3>04 — Simply You</h3><p>You are special exactly as you are.</p>
+</div>
+<button onclick="go('quiz')">A Little Quiz 🎀</button>
+</section>
+
+<section id="quiz">
+<h2>How well do you know me? 💕</h2>
+<div class="card">
+<p>Who made this birthday website for you?</p>
+<button onclick="answer(false)">Your best friend</button>
+<button onclick="answer(true)">Priganka ❤️</button>
+<p id="quizresult"></p>
+</div>
+<button onclick="go('gift')">Continue →</button>
+</section>
+
+<section id="gift">
+<h2>A Little Gift For You 🎁</h2>
+<div class="heart" id="gifticon">🎁</div>
+<button onclick="openGift()">Open Your Gift</button>
+<div id="giftmessage" class="card hidden">
+<h2>💝</h2>
+<p>Your gift is a promise: may your days be filled with happiness, beautiful opportunities, laughter and endless reasons to smile.</p>
+<p>You deserve all the wonderful things life has to offer.</p>
+</div>
+<button onclick="go('letter')">One Last Thing 💌</button>
+</section>
+
+<section id="letter">
+<h2>A Letter For You 💌</h2>
+<div class="card">
+<p>Dear Shruti,</p>
+<p>Happy Birthday! I hope this new chapter of your life brings you countless beautiful moments, success, peace and happiness.</p>
+<p>Thank you for being someone worth celebrating. I hope you always believe in yourself, follow your dreams and never lose that beautiful smile.</p>
+<p>May every wish in your heart find its way to you.</p>
+<h2>With love,</h2>
+<h2>Priganka ❤️</h2>
+</div>
+<button onclick="go('cake')">Make a Wish 🎂</button>
+</section>
+
+<section id="cake">
+<h2>Make a Birthday Wish! 🎂</h2>
+<div class="heart">🎂</div>
+<p>Close your eyes, make a wish and blow out your imaginary candles!</p>
+<button onclick="document.getElementById('candles').innerText='✨✨✨ WISH GRANTED! ✨✨✨'">Blow the Candles 🕯️</button>
+<h2 id="candles">🕯️🕯️🕯️</h2>
+<button onclick="go('finale')">Final Surprise ❤️</button>
+</section>
+
+<section id="finale">
+<div class="heart">💖</div>
+<h1>Happy Birthday,<br>Shruti!</h1>
+<p>May your life always sparkle with love, laughter and happiness.</p>
+<h2>Forever special. Always celebrated. 🌹</h2>
+<p>Made with love by Priganka.</p>
+<button onclick="location.reload()">Relive the Surprise ↻</button>
+</section>
+
+</main>
+
+<footer>Made with ❤️ for Shruti</footer>
+
+<script>
+function unlock(){
+ if(document.getElementById('pin').value==='1234'){
+  document.getElementById('lock').classList.add('hidden');
+  document.getElementById('main').classList.remove('hidden');
+  window.scrollTo(0,0);
+ }else{
+  document.getElementById('error').innerText='Oops! Try again 💗';
+ }
+}
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function answer(correct){
+ document.getElementById('quizresult').innerText=
+ correct?'Correct! You know me! ❤️':'Try again, birthday girl! 😊';
+}
+function openGift(){
+ document.getElementById('giftmessage').classList.remove('hidden');
+ document.getElementById('gifticon').innerText='💝';
+}
+</script>
+</body>
+</html>
+
